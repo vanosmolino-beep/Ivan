@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Парк «Швейцария» — Нижний Новгород</title>
+    <!-- Подключаем шрифт для красивого текста -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #2d3436;
+            background-color: #f8f9fa;
+        }
+
+        /* Шапка и навигация */
+        header {
+            background: linear-gradient(135deg, #2d6a4f, #40916c);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b7e4c7;
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Nizhny_Novgorod._Aerial_view_of_The_Shveitsariya_Park_and_The_Oka_River.jpg/1280px-Nizhny_Novgorod._Aerial_view_of_The_Shveitsariya_Park_and_The_Oka_River.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+            margin-top: 60px; /* компенсация фиксированной шапки */
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #1b4332;
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #ff9f1c;
+            transform: scale(1.05);
+        }
+
+        /* Секции */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: hwb(153 18% 58%);
+        }
+
+        /* О парке */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1 1 400px;
+        }
+
+        .about-image {
+            flex: 1 1 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Аттракционы */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .attraction-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .attraction-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 1.5rem;
+        }
+
+        .card-info h3 {
+            margin-bottom: 0.5rem;
+            color: #2d6a4f;
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: #ffb703;
+            color: #1b4332;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Контакты и карта */
+        .contacts-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .contact-details {
+            flex: 1 1 300px;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-details p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-details i {
+            color: #2d6a4f;
+            margin-right: 0.5rem;
+        }
+
+        .map-container {
+            flex: 1 1 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Подвал */
+        footer {
+            background: #1b4332;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">🌳 Швейцария</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О парке</a></li>
+                <li><a href="#attractions">Аттракционы</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <div class="burger" id="burger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </nav>
+    </header>
+
+/* Мобильное меню */
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px;
+            transition: all 0.3s;
+        }
+
+    <!-- Главный экран -->
+    <section class="hero" id="home">
+        <h1>Парк «Швейцария»</h1>
+        <p>Любимое место отдыха нижегородцев. Аттракционы, кафе, живописные аллеи и свежий воздух — всё для всей семьи!</p>
+        <a href="#attractions" class="btn">Посмотреть аттракционы</a>
+    </section>
+
+    <!-- О парке -->
+    <section id="about">
+        <h2>О парке</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Парк «Швейцария» — один из старейших и самых больших парков Нижнего Новгорода, основанный в 1903 году. Расположен вдоль живописного берега Оки, на проспекте Гагарина. Парк занимает площадь более 50 гектаров и является настоящим оазисом природы в центре города.</p>
+                <p>Здесь каждый найдёт занятие по душе: от аттракционов до тихих прогулок по тенистым аллеям. Для детей работают игровые площадки, а для взрослых — смотровая площадка и зоны отдыха.</p>
+                <p><strong>Режим работы:</strong> ежедневно с 05:00 до 23:00</p>
+            </div>
+            <div class="about-image">
+                <img src="https://cdnstatic.rg.ru/uploads/photogallery/2024/04/04/photo_2023-08-26_10-34-09_3a4.jpg" alt="Аллея парка Швейцария">
+            </div>
+        </div>
+    </section>
+
+    <!-- Аттракционы -->
+    <section id="attractions">
+        <h2>Аттракционы и развлечения</h2>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://swissparknn.ru/wp-content/uploads/2022/07/3IhdMn_TmAAmHrISxYi3ymgJz3pW_zTgTzhgrfL5h1j_CXCfRvVxutsXYcigZljyTm48ZlEYrjm-JRXudyOFWD18.jpg" alt="Смотровая площадка">
+                <div class="card-info">
+                    <h3>Смотровая площадка</h3>
+                    <p>Панорамный вид на город и Оку с высоты 50 метров.</p>
+                    <span class="age-badge">5+</span>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://swissparknn.ru/wp-content/uploads/2025/04/photo_2025-04-04-12.07.48.jpeg" alt="Веревочный парк">
+                <div class="card-info">
+                    <h3>Веревочный парк</h3>
+                    <p>Незабываемые эмоции для смелых.</p>
+                    <span class="age-badge">12+</span>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://avatars.mds.yandex.net/i?id=7105f8b668c543a859f3f2a1b537bb50_l-12753086-images-thumbs&n=13" alt="Детский городок">
+                <div class="card-info">
+                    <h3>Детский городок</h3>
+                    <p>Безопасные батуты и лабиринты для малышей.</p>
+                    <span class="age-badge">3+</span>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://vestinn.ru/upload/iblock/29a/opyf12tb17q18rvg06wrholmtxba0y14/kJnLCZM90j4.jpg" alt="Фонтан">
+                <div class="card-info">
+                    <h3>Фонтан</h3>
+                    <p>Освежающее приключение в жаркий день.</p>
+                    <span class="age-badge">4+</span>
+                </div>
+            </div>  
+        </div>
+    </section>
+
+    <!-- Контакты и карта -->
+    <section id="contacts">
+        <h2>Контакты и как добраться</h2>
+        <div class="contacts-wrapper">
+            <div class="contact-details">
+                <p><i>📍</i> <strong>Адрес:</strong> Нижний Новгород, пр. Гагарина, парк «Швейцария»</p>
+                <p><i>📞</i> <strong>Телефон:</strong> 8 (999) 666-52-67</p>
+                <p><i>✉️</i> <strong>Email:</strong> www@gmail.com</p>
+                <p><i>🚇</i> <strong>Остановка:</strong> «Парк Швейцария» (автобусы, троллейбусы)</p>
+                <p><i>🕒</i> <strong>Часы работы:</strong> Ежедневно 05:00 – 23:00</p>
+            </div>
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8b6b7b8b7b8b7b8b7b8b7b8b7b8b7b8b7b&source=constructor&width=100%25&height=400&lang=ru_RU&scroll=true" 
+                        width="100%" height="400" frameborder="0" style="border:0;" allowfullscreen=""></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Парк «Швейцария», Нижний Новгород. Все права защищены.</p>
+    </footer>
+
+ <!-- Скрипт для мобильного меню и плавной прокрутки -->
+    <script>
+        // Бургер-меню
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Плавная прокрутка для всех якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Закрываем мобильное меню после клика
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+    </script>
+    
+</body>
+</html>
